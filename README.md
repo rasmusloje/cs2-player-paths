@@ -4,9 +4,11 @@ Every player's path in every round of the PGL Major Singapore 2026, drawn on top
 
 ![Dust2, 938 rounds](docs/dust2.webp)
 
-This is the code and the data behind [Every Step at the Singapore Major](https://cs2settings.com/blog/singapore-major-every-step) on CS2Settings.
+## Where it comes from
 
-**Only want the pictures?** They are under [Releases](../../releases): wallpapers (4K, ultrawide, phone), GIFs and videos, with and without text.
+The idea started as a blog post: **[Every Step at the Singapore Major, Map by Map](https://cs2settings.com/blog/singapore-major-every-step)** on CS2Settings. We then showed the pictures on Reddit, in r/GlobalOffensive and r/dataisbeautiful, and many people asked for the full-size files and how they were made. So here are the code and all the positions behind them.
+
+**Only want the pictures?** Pick a map and a format [at the bottom of the blog post](https://cs2settings.com/blog/singapore-major-every-step#downloads), or take them all from [Releases](../../releases): wallpapers (4K, ultrawide, phone), GIFs and videos, with and without text.
 
 ## Draw them yourself
 
