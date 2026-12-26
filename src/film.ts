@@ -1,5 +1,5 @@
 /** Draws the rounds of one map as a film, where the paths grow second by second. Needs ffmpeg. */
-import { spawn } from "node:child_process";
+import { spawn, type ChildProcess } from "node:child_process";
 import { once } from "node:events";
 import sharp from "sharp";
 import { blankCanvas, paintDots, paintOverlay } from "./canvas.ts";
@@ -25,7 +25,7 @@ const FOOTER = 50;
 export async function renderFilm(map: MapData, options: Options, basePath: string) {
 	const { width, height, seconds } = options;
 	const lastSample = seconds * SAMPLES_PER_SECOND;
-	const frameCount = Math.round((seconds / SPEED) * FRAMES_PER_SECOND);
+	const frameCount = Math.max(1, Math.round((seconds / SPEED) * FRAMES_PER_SECOND));
 	const sampleAt = (frame: number) => (frame / frameCount) * lastSample;
 
 	const wholePicture: Box = { x: 0, y: 0, width, height };
@@ -50,7 +50,7 @@ export async function renderFilm(map: MapData, options: Options, basePath: strin
 		paintOverlay(canvas, labels[Math.min(second, labels.length - 1)]);
 	};
 
-	const video = startVideo(`${basePath}.mp4`, width, height);
+	const video = await startVideo(`${basePath}.mp4`, width, height);
 	for (let frame = 0; frame <= frameCount; frame++) {
 		if (frame > 0) light.addTrips(map.trips, fit, sampleAt(frame - 1), sampleAt(frame));
 		drawFrame(sampleAt(frame), true);
@@ -91,7 +91,7 @@ async function drawLabels(map: MapData, options: Options): Promise<Uint8Array[]>
 	return labels;
 }
 
-function labelElements(map: MapData, { width, height, text }: Options, second: number): string[] {
+function labelElements(map: MapData, { width, height, text, side }: Options, second: number): string[] {
 	if (text === "none") return [];
 
 	const title = textLine(MARGIN, 78, mapTitle(map.name), { size: 58, bold: true });
@@ -103,16 +103,20 @@ function labelElements(map: MapData, { width, height, text }: Options, second: n
 		title,
 		textLine(MARGIN, 112, countsText(map.roundCount, map.trips.length), { size: 25, opacity: 0.72 }),
 		textLine(right, 82, formatClock(second), { size: 58, alignRight: true }),
-		legendDot(48, height - 44, "CT"),
-		textLine(64, bottomLine, "CT", { size: 25, opacity: 0.85 }),
-		legendDot(118, height - 44, "T"),
-		textLine(134, bottomLine, "T", { size: 25, opacity: 0.85 }),
+		...legend(side ? [side] : ["CT", "T"], bottomLine),
 		textLine(right, bottomLine, EVENT, { size: 25, opacity: 0.72, alignRight: true }),
 	];
 }
 
-function legendDot(x: number, y: number, side: Side): string {
-	return `<circle cx="${x}" cy="${y}" r="7" fill="rgb(${SIDE_COLORS[side].join(",")})"/>`;
+/** A dot in its colour and a name for each side in the film. */
+function legend(sides: Side[], bottomLine: number): string[] {
+	return sides.flatMap((side, index) => {
+		const x = 48 + index * 70;
+		return [
+			`<circle cx="${x}" cy="${bottomLine - 9}" r="7" fill="rgb(${SIDE_COLORS[side].join(",")})"/>`,
+			textLine(x + 16, bottomLine, side, { size: 25, opacity: 0.85 }),
+		];
+	});
 }
 
 /** 65 becomes "1:05". */
@@ -123,7 +127,7 @@ function formatClock(totalSeconds: number): string {
 }
 
 /** Starts ffmpeg, which makes an MP4 of the frames it is given one by one. */
-function startVideo(file: string, width: number, height: number) {
+async function startVideo(file: string, width: number, height: number) {
 	const input = [
 		"-f", "rawvideo",
 		"-pix_fmt", "rgb24",
@@ -132,6 +136,8 @@ function startVideo(file: string, width: number, height: number) {
 		"-i", "-",
 	];
 	const output = [
+		// Video players expect BT.709 colours at this size. Say so in the file too, so none has to guess.
+		"-vf", "scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709",
 		"-c:v", "libx264",
 		"-crf", "20",
 		"-preset", "medium",
@@ -142,6 +148,7 @@ function startVideo(file: string, width: number, height: number) {
 	const ffmpeg = spawn("ffmpeg", ["-y", "-loglevel", "error", ...input, ...output], {
 		stdio: ["pipe", "inherit", "inherit"],
 	});
+	await waitForStart(ffmpeg);
 	const closed = once(ffmpeg, "close");
 
 	return {
@@ -156,6 +163,15 @@ function startVideo(file: string, width: number, height: number) {
 			if (exitCode !== 0) throw new Error(`ffmpeg stopped with code ${exitCode}`);
 		},
 	};
+}
+
+/** Throws an error that says what is wrong when ffmpeg can't be started, such as when it is not installed. */
+async function waitForStart(ffmpeg: ChildProcess) {
+	try {
+		await once(ffmpeg, "spawn");
+	} catch (error) {
+		throw new Error(`a film needs ffmpeg (https://ffmpeg.org), which did not start: ${(error as Error).message}`);
+	}
 }
 
 /** A smaller copy with 16 frames a second and 64 colours, to keep the file size down. */

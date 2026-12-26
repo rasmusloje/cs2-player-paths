@@ -41,7 +41,7 @@ export async function renderPicture(maps: MapData[], options: Options, file: str
 
 	let image = sharp(canvas.pixels, { raw: { width, height, channels: 3 }, limitInputPixels: false });
 	if (options.text !== "none") {
-		image = image.composite([{ input: drawText(maps, options, layout) }]);
+		image = image.composite([{ input: drawText(maps, options, layout), limitInputPixels: false }]);
 	}
 	await image.png({ compressionLevel: 9 }).toFile(file);
 	console.log(file);

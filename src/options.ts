@@ -67,6 +67,9 @@ export function readOptions(args: string[]): Options {
 		outputFolder: values.out,
 	};
 
+	if (options.together && options.map) {
+		throw new Error("--together draws all the maps, so it does not work with --map");
+	}
 	if (format === "film") checkFilm(options);
 	return options;
 }
