@@ -2,7 +2,19 @@
 
 Every player's path in every round of the PGL Major Singapore 2026, drawn on top of each other. CTs are blue, Ts are yellow. There is no map image behind it: the shape is only from where the players ran.
 
-![Dust2, 938 rounds](docs/dust2.webp)
+<p align="center">
+  <img src="docs/dust2.gif" width="640" alt="Dust2: the first 20 seconds of all 938 rounds">
+</p>
+<p align="center">
+  <img src="docs/mirage.gif" width="32%" alt="Mirage: the first 20 seconds of every round">
+  <img src="docs/ancient.gif" width="32%" alt="Ancient: the first 20 seconds of every round">
+  <img src="docs/cache.gif" width="32%" alt="Cache: the first 20 seconds of every round">
+  <img src="docs/inferno.gif" width="32%" alt="Inferno: the first 20 seconds of every round">
+  <img src="docs/nuke.gif" width="32%" alt="Nuke: the first 20 seconds of every round">
+  <img src="docs/anubis.gif" width="32%" alt="Anubis: the first 20 seconds of every round">
+</p>
+
+The first 20 seconds of every round, all at once. Each dot is one player.
 
 ## Where it comes from
 
