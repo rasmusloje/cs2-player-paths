@@ -20,7 +20,7 @@ The first 20 seconds of every round, all at once. Each dot is one player.
 
 The idea started as a blog post: **[Every Step at the Singapore Major, Map by Map](https://cs2settings.com/blog/singapore-major-every-step)** on CS2Settings. We then showed the pictures on Reddit, in r/GlobalOffensive and r/dataisbeautiful, and many people asked for the full-size files and how they were made. So here are the code and all the positions behind them.
 
-**Only want the pictures?** Pick a map and a format [at the bottom of the blog post](https://cs2settings.com/blog/singapore-major-every-step#downloads), or take them all from [Releases](../../releases): wallpapers (4K, ultrawide, phone), GIFs and videos, with and without text.
+**Only want the pictures?** Pick a map and a format [at the bottom of the blog post](https://cs2settings.com/blog/singapore-major-every-step#wallpapers-and-gifs), or take them all from [Releases](../../releases): wallpapers (4K, ultrawide, phone), GIFs and videos, with and without text.
 
 ## Draw them yourself
 
