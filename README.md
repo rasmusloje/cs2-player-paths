@@ -46,7 +46,24 @@ npx tsx src/render.ts --together                   # all seven maps in one pictu
 | `--size` | any size, such as `2560x1440` |
 | `--out` | the folder to write to, `out` by default |
 
-The colours are at the top of `src/path-art.ts`. The text is set in Bahnschrift, which comes with Windows; on other systems it falls back to a sans-serif.
+The colours are in `src/colors.ts`. The text is set in Bahnschrift, which comes with Windows; on other systems it falls back to a sans-serif.
+
+## The code
+
+Start in `src/render.ts`. It reads the options, loads the maps and hands them to one of the two files that draw.
+
+| File | What it does |
+| -- | -- |
+| `render.ts` | runs the whole thing |
+| `options.ts` | reads the options on the command line |
+| `data.ts` | reads the positions in `data/` |
+| `picture.ts` | draws a still picture |
+| `film.ts` | draws the MP4 and the GIF |
+| `light.ts` | draws the paths as light |
+| `canvas.ts` | the pixels, and the dots for the players |
+| `geometry.ts` | from the game's coordinates to a place in the picture |
+| `labels.ts` | the text |
+| `colors.ts` | the colours |
 
 ## The data
 
