@@ -1,0 +1,16 @@
+{
+	"name": "cs2-player-paths",
+	"private": true,
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"render": "tsx src/render.ts"
+	},
+	"dependencies": {
+		"sharp": "^0.35.6",
+		"tsx": "^4.20.0"
+	},
+	"engines": {
+		"node": ">=20.9"
+	}
+}
